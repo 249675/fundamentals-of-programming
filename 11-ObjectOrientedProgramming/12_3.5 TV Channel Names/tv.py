@@ -34,9 +34,9 @@ class TV:
         if self.is_on:
             status = f"TV is on, channel {self.channel_no}"
             # Po sprawdzeniu zakresu zamieniamy numer kanału na indeks od 0.
-            if 1 <= self.channel_no <= len(self.channels):
-                channel_name = self.channels[self.channel_no - 1]
-                status += f" ({channel_name})"
+            if 1 <= self.channel_no <= len(self.channels): # Sprawdzamy, czy numer kanału mieści się w zakresie listy.
+                channel_name = self.channels[self.channel_no - 1]   # Odejmujemy 1, ponieważ indeksy listy zaczynają się od 0.
+                status += f" ({channel_name})"    # Dopisujemy nazwę kanału do wcześniej utworzonego napisu.
             print(status)
         else:
             print("TV is off")

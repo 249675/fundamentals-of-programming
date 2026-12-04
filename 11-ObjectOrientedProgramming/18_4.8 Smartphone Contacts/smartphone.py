@@ -13,19 +13,20 @@
 #Then, display the contact list available on the smartphone.
 
 
-from contact import Contact
-from contact_list import Contact_List
+from contact import Contact  # Importujemy klasę opisującą pojedynczy kontakt.
+from contact_list import Contact_List  # Importujemy klasę opisującą listę kontaktów.
 
 
-def main():
-    contacts = Contact_List()
-    # Tworzymy osobny obiekt Contact dla każdej osoby i przekazujemy go do listy.
-    contacts.add_contact(Contact("John Brown", "brown@onet.pl", "555234000"))
-    contacts.add_contact(Contact("Anna May", "am@o2.pl", "232000199"))
-    contacts.add_contact(Contact("George Small", "smallg@google.pl", "222999100"))
-    contacts.add_contact(Contact("Paola Big", "bigpaola@poczta.pl", "100200300"))
-    contacts.show_contacts()
+def main():  # Definiujemy główną funkcję programu.
+    contacts = Contact_List()  # Tworzymy obiekt przechowujący listę kontaktów.
+
+    contacts.add_contact(Contact("John Brown", "brown@onet.pl", "555234000"))  # Tworzymy i dodajemy pierwszy kontakt.
+    contacts.add_contact(Contact("Anna May", "am@o2.pl", "232000199"))  # Tworzymy i dodajemy drugi kontakt.
+    contacts.add_contact(Contact("George Small", "smallg@google.pl", "222999100"))  # Tworzymy i dodajemy trzeci kontakt.
+    contacts.add_contact(Contact("Paola Big", "bigpaola@poczta.pl", "100200300"))  # Tworzymy i dodajemy czwarty kontakt.
+
+    contacts.show_contacts()  # Wyświetlamy wszystkie zapisane kontakty.
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__":  # Sprawdzamy, czy uruchomiono bezpośrednio ten plik.
+    main()  # Uruchamiamy główną funkcję programu.

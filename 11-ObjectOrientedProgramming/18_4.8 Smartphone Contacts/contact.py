@@ -13,9 +13,9 @@
 #Then, display the contact list available on the smartphone.
 
 
-class Contact:
-    def __init__(self, name, email, telephone):
-        # Każdy obiekt przechowuje dane jednej osoby.
-        self.name = name
-        self.email = email
-        self.telephone = telephone  # Numer zapisujemy jako tekst, np. dla początkowego zera.
+class Contact:  # Tworzymy klasę opisującą pojedynczy kontakt.
+
+    def __init__(self, name, email, telephone):  # Konstruktor przyjmujący trzy argumenty opisujące kontakt.
+        self.name = name  # Zapisujemy imię i nazwisko w obiekcie.
+        self.email = email  # Zapisujemy adres e-mail w obiekcie.
+        self.telephone = telephone  # Zapisujemy numer telefonu w obiekcie.

@@ -11,53 +11,51 @@
 
 #12, 37, 6, 9, 17 
 
-class Statistics:
+class Statistics:  
+
     def __init__(self):
-        self.numbers = []  # Lista zachowuje kolejność wpisywania i powtórzenia.
+        self.numbers = []  # Tworzymy pustą listę, w której będziemy przechowywać liczby.
 
-    def add_number(self):
-        number = float(input("Enter a number: "))
-        self.numbers.append(number)
+    def add_number(self):  # Metoda dodająca nową liczbę do listy.
+        number = float(input("Enter a number: "))  # Pobieramy liczbę od użytkownika i zamieniamy ją na typ float.
+        self.numbers.append(number)  # Dodajemy pobraną liczbę na koniec listy.
 
-    def show_numbers(self):
-        # end=" " pozwala wypisać następną liczbę w tym samym wierszu.
-        for number in self.numbers:
-            print(number, end=" ")
-        print()
+    def show_numbers(self):  
+        for number in self.numbers:  # Pobieramy kolejno każdą liczbę z listy.
+            print(number, end=" ")  # Wyświetlamy liczbę i spację zamiast przejścia do nowej linii.
+        print()  # Przechodzimy do nowej linii po zakończeniu pętli.
 
-    def maximum(self):
-        return max(self.numbers)
+    def maximum(self):  # Metoda zwracająca największą liczbę.
+        return max(self.numbers)  # Zwracamy największą wartość z listy.
 
-    def minimum(self):
-        return min(self.numbers)
+    def minimum(self):  # Metoda zwracająca najmniejszą liczbę.
+        return min(self.numbers)  # Zwracamy najmniejszą wartość z listy.
 
-    def mean(self):
-        # Średnia to suma podzielona przez liczbę elementów.
-        return sum(self.numbers) / len(self.numbers)
+    def mean(self):  # Metoda obliczająca średnią arytmetyczną.
+        return sum(self.numbers) / len(self.numbers)  # Dzielimy sumę wszystkich liczb przez ich ilość.
 
-    def median(self):
-        ordered = sorted(self.numbers)  # Sortujemy kopię, zachowując kolejność wejścia.
-        count = len(ordered)
-        middle = count // 2  # Dzielenie całkowite daje indeks środkowej pozycji.
-        if count % 2 == 1:
-            return ordered[middle]
-        # Dla parzystej liczby elementów bierzemy średnią dwóch środkowych.
-        return (ordered[middle - 1] + ordered[middle]) / 2
+    def median(self):  # Metoda obliczająca medianę.
+        ordered = sorted(self.numbers)  # Tworzymy nową listę posortowaną rosnąco.
+        count = len(ordered)  # Zapisujemy liczbę elementów posortowanej listy.
+        middle = count // 2  # Dzielimy liczbę elementów przez 2 bez reszty, aby wyznaczyć środkowy indeks.
+        if count % 2 == 1:  # Sprawdzamy, czy liczba elementów jest nieparzysta.
+            return ordered[middle]  # Zwracamy wartość znajdującą się na środku listy.
+        return (ordered[middle - 1] + ordered[middle]) / 2  # Dla parzystej liczby elementów zwracamy średnią dwóch środkowych liczb.
 
-    def show_statistics(self):
-        if not self.numbers:
-            print("No numbers entered.")
-            return
+    def show_statistics(self):  # Metoda wyświetlająca wszystkie obliczone statystyki.
+        if not self.numbers:  # Sprawdzamy, czy lista jest pusta.
+            print("No numbers entered.")  # Wyświetlamy informację o braku liczb.
+            return  # Kończymy działanie metody, aby uniknąć błędów obliczeniowych.
 
-        print(f"Minimum: {self.minimum():g}")
-        print(f"Maximum: {self.maximum():g}")
-        print(f"Mean: {self.mean():g}")
-        print(f"Median: {self.median():g}")
+        print(f"Minimum: {self.minimum():g}")  # Wyświetlamy najmniejszą liczbę.
+        print(f"Maximum: {self.maximum():g}")  # Wyświetlamy największą liczbę.
+        print(f"Mean: {self.mean():g}")  # Wyświetlamy średnią arytmetyczną.
+        print(f"Median: {self.median():g}")  # Wyświetlamy medianę.
 
 
-stats = Statistics()
-# Wpisz kolejno 12, 37, 6, 9 i 17, zatwierdzając każdą liczbę Enterem.
-for _ in range(5):
-    stats.add_number()
-stats.show_numbers()
-stats.show_statistics()
+stats = Statistics()  # Tworzymy obiekt klasy Statistics.
+
+for _ in range(5):  # Wykonujemy pętlę dokładnie 5 razy.
+    stats.add_number()  # Przy każdym powtórzeniu pobieramy jedną liczbę od użytkownika.
+
+stats.show_numbers()  # Wyświetlamy wszystkie wprowadzone liczby.
